@@ -1,0 +1,33 @@
+using System;
+using System.Collections.Generic;
+
+namespace CpuScheduler.Core
+{
+    public enum WorkloadType { CpuBound, IoBound, Mixed }
+
+    public static class WorkloadGenerator
+    {
+        public static List<SchedulerProcess> Generate(int count, WorkloadType type, int seed)
+        {
+            if (count <= 0) throw new ArgumentOutOfRangeException(nameof(count));
+            var random = new Random(seed);
+            var list = new List<SchedulerProcess>(count);
+            for (int i = 0; i < count; i++)
+            {
+                int burst;
+                if (type == WorkloadType.CpuBound) burst = random.Next(20, 81);
+                else if (type == WorkloadType.IoBound) burst = random.Next(1, 9);
+                else burst = random.NextDouble() < 0.55 ? random.Next(1, 11) : random.Next(20, 71);
+
+                list.Add(new SchedulerProcess
+                {
+                    ProcessId = "P" + (i + 1),
+                    ArrivalTime = random.Next(0, Math.Max(2, count / 2)),
+                    BurstTime = burst,
+                    Priority = random.Next(1, 11)
+                });
+            }
+            return list;
+        }
+    }
+}

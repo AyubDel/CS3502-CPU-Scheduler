@@ -1,0 +1,51 @@
+using System;
+using System.Collections.Generic;
+
+namespace CpuScheduler.Core
+{
+    public sealed class SchedulerProcess
+    {
+        public string ProcessId { get; set; }
+        public int ArrivalTime { get; set; }
+        public int BurstTime { get; set; }
+        public int Priority { get; set; }
+    }
+
+    public sealed class ProcessResult
+    {
+        public string ProcessId { get; set; }
+        public int ArrivalTime { get; set; }
+        public int BurstTime { get; set; }
+        public int Priority { get; set; }
+        public int StartTime { get; set; }
+        public int FinishTime { get; set; }
+        public int WaitingTime { get; set; }
+        public int TurnaroundTime { get; set; }
+        public int ResponseTime { get; set; }
+    }
+
+    public sealed class ExecutionSlice
+    {
+        public string ProcessId { get; set; }
+        public int StartTime { get; set; }
+        public int EndTime { get; set; }
+    }
+
+    public sealed class PerformanceMetrics
+    {
+        public double AverageWaitingTime { get; set; }
+        public double AverageTurnaroundTime { get; set; }
+        public double AverageResponseTime { get; set; }
+        public double CpuUtilizationPercent { get; set; }
+        public double Throughput { get; set; }
+        public int ElapsedTime { get; set; }
+    }
+
+    public sealed class ScheduleRun
+    {
+        public string AlgorithmName { get; set; }
+        public List<ProcessResult> Results { get; set; } = new List<ProcessResult>();
+        public List<ExecutionSlice> Timeline { get; set; } = new List<ExecutionSlice>();
+        public PerformanceMetrics Metrics { get; set; }
+    }
+}
